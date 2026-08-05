@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DineHub.Application/DineHub.Application.csproj" />
+    <Project Path="src/DineHub.Infrastructure/DineHub.Infrastructure.csproj" />
+  </Folder>
+  <Project Path="DineHub.API/DineHub.API.csproj" />
+  <Project Path="DineHub.Application/DineHub.Application.csproj" />
+  <Project Path="DineHub.Core/DineHub.Core.csproj" />
+  <Project Path="DineHub.Infrastructure/DineHub.Infrastructure.csproj" />
+</Solution>

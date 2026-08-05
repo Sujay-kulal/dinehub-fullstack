@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Stories & Blog — DineHub</title>
+  <meta name="description" content="Explore DineHub's food stories — restaurant guides, cuisine deep dives, chef interviews, and dining tips." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/premium.css" />
+  <script src="/js/premium.js" defer></script>
+</head>
+<body class="page-wrap">
+
+<div id="scroll-progress" role="progressbar" aria-hidden="true"></div>
+
+<header class="site-header light-header" id="site-header">
+  <div class="container">
+    <nav class="nav-inner" role="navigation" aria-label="Main navigation">
+      <a href="/index.html" class="nav-logo"><div class="nav-logo__mark" aria-hidden="true">D</div><span class="nav-logo__text" style="color:var(--text-primary)">Dine<span class="accent">Hub</span></span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/restaurants.html" class="nav-link">Restaurants</a></li>
+        <li><a href="/reservations.html" class="nav-link">Reserve</a></li>
+        <li><a href="/offers.html" class="nav-link">Offers</a></li>
+        <li><a href="/blog.html" class="nav-link active">Stories</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/login.html" class="btn btn-ghost btn-sm">Sign in</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" role="navigation">
+  <ul class="mobile-nav__links" role="list">
+    <li><a href="/index.html" class="mobile-nav__link">🏠 Home</a></li>
+    <li><a href="/restaurants.html" class="mobile-nav__link">🍽️ Restaurants</a></li>
+    <li><a href="/blog.html" class="mobile-nav__link active">📖 Stories</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- Page Hero -->
+  <section class="page-hero" aria-labelledby="blog-heading">
+    <div class="container" style="position:relative;z-index:1">
+      <div class="page-hero__label">DineHub Stories</div>
+      <h1 id="blog-heading">Food that tells a story</h1>
+      <p>Restaurant guides, chef interviews, cuisine deep-dives, and dining experiences worth reading.</p>
+    </div>
+  </section>
+
+  <!-- Category Filter -->
+  <div style="background:var(--color-surface);border-bottom:1px solid var(--color-gray-100);padding-block:var(--space-4);position:sticky;top:var(--header-height);z-index:var(--z-raised)">
+    <div class="container">
+      <div class="blog-category-tabs" role="tablist" aria-label="Blog categories">
+        <button class="blog-cat-tab active" role="tab" data-cat="all">All Stories</button>
+        <button class="blog-cat-tab" role="tab" data-cat="guides">City Guides</button>
+        <button class="blog-cat-tab" role="tab" data-cat="cuisine">Cuisine Deep Dives</button>
+        <button class="blog-cat-tab" role="tab" data-cat="chefs">Chef Interviews</button>
+        <button class="blog-cat-tab" role="tab" data-cat="trends">Dining Trends</button>
+        <button class="blog-cat-tab" role="tab" data-cat="recipes">Recipes</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Featured Article -->
+      <article class="blog-featured reveal" aria-label="Featured article">
+        <div class="blog-featured__image img-zoom">
+          <img src="/assets/images/restaurant_2.jpg" alt="The Rise of Modern Indian Cuisine" loading="lazy" />
+        </div>
+        <div class="blog-featured__content">
+          <div class="blog-card__category" style="font-size:var(--text-sm)">Dining Trends · 8 min read</div>
+          <h2 style="font-family:var(--font-display);font-size:var(--text-4xl);font-weight:800;line-height:var(--leading-tight);margin-block:var(--space-4)">
+            <a href="#" style="color:inherit;text-decoration:none">Why Modern Indian Cuisine Is Having Its Most Exciting Decade Yet</a>
+          </h2>
+          <p style="font-size:var(--text-md);color:var(--text-secondary);line-height:var(--leading-relaxed);margin-bottom:var(--space-5)">
+            A new generation of chefs is reimagining regional Indian flavours through the lens of contemporary technique — and the results are extraordinary. We trace the movement from its roots to where it's headed.
+          </p>
+          <div style="display:flex;align-items:center;gap:var(--space-4)">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">P</div>
+            <div>
+              <div style="font-weight:var(--weight-semibold);color:var(--text-primary)">Priya Kapoor</div>
+              <div style="font-size:var(--text-xs);color:var(--text-muted)">Aug 1, 2026</div>
+            </div>
+            <a href="#" class="btn btn-outline btn-sm" style="margin-left:auto">Read Story →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article Grid -->
+      <h2 class="sr-only">Recent Stories</h2>
+      <div class="grid grid-3 gap-6 stagger-children" style="margin-top:var(--space-12)">
+
+        <article class="blog-card">
+          <div class="blog-card__image img-zoom">
+            <img src="/assets/images/restaurant_1.jpg" alt="Farm to table dining" loading="lazy" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Dining Trends</div>
+            <h3 class="blog-card__title"><a href="#" style="color:inherit;text-decoration:none">Farm-to-Table Is No Longer a Trend — It's the New Standard</a></h3>
+            <p class="blog-card__excerpt">The best restaurants aren't just serving food anymore. They're telling the story of where it came from.</p>
+            <div class="blog-card__footer">
+              <div style="display:flex;align-items:center;gap:var(--space-2)">
+                <div style="width:24px;height:24px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700">A</div>
+                <span>Aakash Jain</span>
+              </div>
+              <span>5 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card__image img-zoom">
+            <img src="/assets/images/restaurant_3.jpg" alt="Japanese cuisine guide" loading="lazy" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Cuisine Guide</div>
+            <h3 class="blog-card__title"><a href="#" style="color:inherit;text-decoration:none">Your Complete Guide to Japanese Cuisine in India</a></h3>
+            <p class="blog-card__excerpt">From tonkotsu ramen to omakase sushi — where to find authentic Japanese food and what to order.</p>
+            <div class="blog-card__footer">
+              <div style="display:flex;align-items:center;gap:var(--space-2)">
+                <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#3b6dff,#6091ff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700">R</div>
+                <span>Ritu Nair</span>
+              </div>
+              <span>7 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card__image img-zoom">
+            <img src="/assets/images/restaurant_4.jpg" alt="Date night restaurant guide" loading="lazy" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Date Night</div>
+            <h3 class="blog-card__title"><a href="#" style="color:inherit;text-decoration:none">10 Restaurants Worth Dressing Up For in 2026</a></h3>
+            <p class="blog-card__excerpt">Special occasions deserve extraordinary settings. These are the finest dining experiences across India.</p>
+            <div class="blog-card__footer">
+              <div style="display:flex;align-items:center;gap:var(--space-2)">
+                <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#22c55e);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700">S</div>
+                <span>Sneha Mehta</span>
+              </div>
+              <span>6 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card__image img-zoom">
+            <img src="/assets/images/restaurant_2.jpg" alt="Mumbai street food guide" loading="lazy" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">City Guide</div>
+            <h3 class="blog-card__title"><a href="#" style="color:inherit;text-decoration:none">Mumbai Street Food: The 30 Dishes You Shouldn't Miss</a></h3>
+            <p class="blog-card__excerpt">From vada pav at Ashok's to bhel puri at Chowpatty — Mumbai's streets are a food lover's paradise.</p>
+            <div class="blog-card__footer">
+              <div style="display:flex;align-items:center;gap:var(--space-2)">
+                <div style="width:24px;height:24px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700">V</div>
+                <span>Vivek Sharma</span>
+              </div>
+              <span>9 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card__image img-zoom">
+            <img src="/assets/images/restaurant_1.jpg" alt="Chef interview" loading="lazy" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Chef Interview</div>
+            <h3 class="blog-card__title"><a href="#" style="color:inherit;text-decoration:none">Chef Manish Sharma on Why He Left London to Cook in Bengaluru</a></h3>
+            <p class="blog-card__excerpt">After eight years at Michelin-starred restaurants, he came home. We sat down to find out why.</p>
+            <div class="blog-card__footer">
+              <div style="display:flex;align-items:center;gap:var(--space-2)">
+                <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#ef4444);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700">D</div>
+                <span>Divya Pillai</span>
+              </div>
+              <span>11 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card__image img-zoom">
+            <img src="/assets/images/restaurant_3.jpg" alt="Vegan restaurant guide" loading="lazy" />
+          </div>
+          <div class="blog-card__body">
+            <div class="blog-card__category">Dietary Guide</div>
+            <h3 class="blog-card__title"><a href="#" style="color:inherit;text-decoration:none">The Best Plant-Based Restaurants Opening in 2026</a></h3>
+            <p class="blog-card__excerpt">Vegan dining has moved far beyond salad bowls. These new restaurants are rewriting the rules.</p>
+            <div class="blog-card__footer">
+              <div style="display:flex;align-items:center;gap:var(--space-2)">
+                <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#22c55e);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700">N</div>
+                <span>Nisha Rao</span>
+              </div>
+              <span>4 min read</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Newsletter CTA -->
+      <div class="blog-newsletter reveal" style="margin-top:var(--space-16)">
+        <div class="section-label" style="color:var(--color-primary-300);background:rgba(249,124,10,0.15)">Weekly stories</div>
+        <h2>Never miss a good food story</h2>
+        <p>Every Sunday, we send our best articles straight to your inbox. No algorithms, no ads — just great food writing.</p>
+        <form class="blog-newsletter__form" id="blog-newsletter-form">
+          <input type="email" class="form-input" placeholder="Your email address" aria-label="Email for newsletter" required />
+          <button type="submit" class="btn btn-primary btn-lg">Subscribe Free</button>
+        </form>
+        <p style="color:rgba(255,255,255,0.4);font-size:var(--text-xs);margin-top:var(--space-2)">Join 150,000 subscribers. No spam, ever.</p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<style>
+.blog-category-tabs { display:flex; gap:var(--space-1); flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+.blog-category-tabs::-webkit-scrollbar { display:none; }
+.blog-cat-tab { padding:0.5rem 1rem; border-radius:var(--radius-full); font-size:var(--text-sm); font-weight:var(--weight-medium); color:var(--text-secondary); cursor:pointer; transition:all var(--transition-fast); background:transparent; border:none; white-space:nowrap; }
+.blog-cat-tab:hover { background:var(--color-gray-50); color:var(--text-primary); }
+.blog-cat-tab.active { background:var(--color-primary-50); color:var(--color-primary-600); font-weight:var(--weight-semibold); }
+.blog-featured { display:grid; grid-template-columns:1.5fr 1fr; gap:var(--space-10); align-items:center; background:var(--bg-alt); border-radius:var(--radius-2xl); overflow:hidden; border:1px solid var(--color-gray-100); }
+.blog-featured__image { height:420px; overflow:hidden; }
+.blog-featured__image img { width:100%; height:100%; object-fit:cover; }
+.blog-featured__content { padding:var(--space-8); }
+.blog-newsletter { background:var(--gradient-hero); border-radius:var(--radius-2xl); padding:var(--space-12); text-align:center; border:1px solid rgba(255,255,255,0.06); }
+.blog-newsletter h2 { font-size:var(--text-3xl); color:#fff; margin-block:var(--space-4) var(--space-3); }
+.blog-newsletter p { color:rgba(255,255,255,0.6); max-width:500px; margin-inline:auto; margin-bottom:var(--space-6); }
+.blog-newsletter__form { display:flex; gap:var(--space-3); max-width:480px; margin-inline:auto; }
+.blog-newsletter__form .form-input { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:#fff; }
+.blog-newsletter__form .form-input::placeholder { color:rgba(255,255,255,0.4); }
+@media (max-width:768px) { .blog-featured { grid-template-columns:1fr; } .blog-featured__image { height:240px; } .blog-newsletter__form { flex-direction:column; } }
+</style>
+
+<script>
+(function(){
+  const hamburger=document.getElementById('nav-hamburger');
+  const mobileNav=document.getElementById('mobile-nav');
+  hamburger.addEventListener('click',()=>{const open=hamburger.classList.toggle('open');mobileNav.classList.toggle('open',open);document.body.style.overflow=open?'hidden':'';});
+  document.querySelectorAll('.blog-cat-tab').forEach(tab=>{
+    tab.addEventListener('click',function(){document.querySelectorAll('.blog-cat-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');});
+  });
+  document.getElementById('blog-newsletter-form').addEventListener('submit',e=>{
+    e.preventDefault();const btn=e.target.querySelector('button');btn.textContent='✓ Subscribed!';btn.disabled=true;
+    setTimeout(()=>{btn.textContent='Subscribe Free';btn.disabled=false;e.target.reset();},3000);
+  });
+  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target);}});},{threshold:0.1});
+  document.querySelectorAll('.reveal,.stagger-children').forEach(el=>observer.observe(el));
+  const progress=document.getElementById('scroll-progress');
+  window.addEventListener('scroll',()=>{const t=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=`${(window.scrollY/t)*100}%`;},{passive:true});
+})();
+</script>
+<script src="/js/footer.js" defer></script></body>
+</html>

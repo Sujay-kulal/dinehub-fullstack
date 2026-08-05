@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — DineHub</title>
+  <meta name="description" content="Get in touch with the DineHub team. Support, partnerships, press, or just say hello." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="page-wrap">
+
+<div id="scroll-progress" role="progressbar" aria-hidden="true"></div>
+
+<header class="site-header light-header" id="site-header">
+  <div class="container">
+    <nav class="nav-inner" role="navigation">
+      <a href="/index.html" class="nav-logo"><div class="nav-logo__mark" aria-hidden="true">D</div><span class="nav-logo__text" style="color:var(--text-primary)">Dine<span class="accent">Hub</span></span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/restaurants.html" class="nav-link">Restaurants</a></li>
+        <li><a href="/reservations.html" class="nav-link">Reserve</a></li>
+        <li><a href="/offers.html" class="nav-link">Offers</a></li>
+        <li><a href="/blog.html" class="nav-link">Stories</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/login.html" class="btn btn-ghost btn-sm">Sign in</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="page-hero" aria-labelledby="contact-heading">
+    <div class="container" style="position:relative;z-index:1">
+      <div class="page-hero__label">Contact</div>
+      <h1 id="contact-heading">We'd love to hear from you</h1>
+      <p>Whether it's support, a partnership opportunity, or a friendly hello — our team usually responds within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- Contact Grid -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Contact Form -->
+        <div class="contact-form-card" role="main">
+          <h2 style="font-size:var(--text-xl);font-weight:700;margin-bottom:var(--space-6)">Send us a message</h2>
+
+          <div id="contact-form-state">
+            <form id="contact-form" novalidate>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-bottom:var(--space-4)">
+                <div class="form-group">
+                  <label class="form-label" for="c-name">Full Name <span style="color:var(--color-error)">*</span></label>
+                  <input type="text" class="form-input" id="c-name" placeholder="Aanya Sharma" required autocomplete="name" />
+                  <span class="form-error" id="ce-name" role="alert"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-email">Email <span style="color:var(--color-error)">*</span></label>
+                  <input type="email" class="form-input" id="c-email" placeholder="you@example.com" required autocomplete="email" />
+                  <span class="form-error" id="ce-email" role="alert"></span>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:var(--space-4)">
+                <label class="form-label" for="c-subject">Subject <span style="color:var(--color-error)">*</span></label>
+                <select class="form-select" id="c-subject" required aria-label="Subject of inquiry">
+                  <option value="">Choose a subject...</option>
+                  <option value="support">Customer Support</option>
+                  <option value="partnership">Restaurant Partnership</option>
+                  <option value="press">Press &amp; Media</option>
+                  <option value="investor">Investor Relations</option>
+                  <option value="general">General Inquiry</option>
+                </select>
+                <span class="form-error" id="ce-subject" role="alert"></span>
+              </div>
+              <div class="form-group" style="margin-bottom:var(--space-6)">
+                <label class="form-label" for="c-message">Message <span style="color:var(--color-error)">*</span></label>
+                <textarea class="form-textarea" id="c-message" rows="5" placeholder="Tell us how we can help..." required></textarea>
+                <span class="form-error" id="ce-message" role="alert"></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg w-full">Send Message</button>
+            </form>
+          </div>
+
+          <!-- Success State -->
+          <div id="contact-success" style="display:none;text-align:center;padding:var(--space-10)" aria-live="polite">
+            <div style="font-size:56px;margin-bottom:var(--space-4)">✉️</div>
+            <h3 style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;margin-bottom:var(--space-3)">Message sent!</h3>
+            <p style="color:var(--text-secondary)">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+          <!-- Info Cards -->
+          <div class="contact-info-cards">
+            <div class="contact-info-card">
+              <div class="contact-info-card__icon" aria-hidden="true">📧</div>
+              <div>
+                <div class="contact-info-card__label">Email us</div>
+                <a href="mailto:hello@dinehub.com" class="contact-info-card__value">hello@dinehub.com</a>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-card__icon" aria-hidden="true">📞</div>
+              <div>
+                <div class="contact-info-card__label">Call us</div>
+                <a href="tel:+911800123456" class="contact-info-card__value">+91 1800 123 4567</a>
+                <div style="font-size:var(--text-xs);color:var(--text-muted)">Toll-free · Mon–Fri, 9AM–6PM</div>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-card__icon" aria-hidden="true">📍</div>
+              <div>
+                <div class="contact-info-card__label">Our office</div>
+                <div class="contact-info-card__value" style="font-size:var(--text-sm)">DineHub Technologies Pvt. Ltd.<br />No. 42, Koramangala 4th Block<br />Bengaluru, Karnataka — 560034</div>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-card__icon" aria-hidden="true">🕐</div>
+              <div>
+                <div class="contact-info-card__label">Office hours</div>
+                <div class="contact-info-card__value" style="font-size:var(--text-sm)">Monday – Friday: 9AM – 6PM IST<br />Saturday: 10AM – 2PM IST</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map Placeholder -->
+          <div class="map-placeholder" role="img" aria-label="DineHub office location map">
+            <div class="map-pin" aria-hidden="true">📍</div>
+            <div style="font-weight:600;margin-bottom:4px">DineHub HQ</div>
+            <div style="font-size:var(--text-xs);color:var(--text-muted)">Koramangala, Bengaluru</div>
+          </div>
+
+          <!-- FAQ -->
+          <div style="margin-top:var(--space-6)">
+            <h3 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-4)">Frequently Asked</h3>
+            <div class="faq-list" role="list">
+              <div class="faq-item" role="listitem">
+                <button class="faq-question" aria-expanded="false" id="faq1-btn" aria-controls="faq1-ans">How do I cancel an order?</button>
+                <div class="faq-answer" id="faq1-ans" role="region" aria-labelledby="faq1-btn">You can cancel an order within 5 minutes of placing it from your order tracking page. After that, contact us directly.</div>
+              </div>
+              <div class="faq-item" role="listitem">
+                <button class="faq-question" aria-expanded="false" id="faq2-btn" aria-controls="faq2-ans">How do I cancel a reservation?</button>
+                <div class="faq-answer" id="faq2-ans" role="region" aria-labelledby="faq2-btn">Go to your dashboard → Reservations → select the booking and click Cancel. Free cancellation up to 2 hours before your slot.</div>
+              </div>
+              <div class="faq-item" role="listitem">
+                <button class="faq-question" aria-expanded="false" id="faq3-btn" aria-controls="faq3-ans">How long do refunds take?</button>
+                <div class="faq-answer" id="faq3-ans" role="region" aria-labelledby="faq3-btn">Refunds are initiated within 24 hours and typically reflect in 3–5 business days depending on your bank or payment method.</div>
+              </div>
+              <div class="faq-item" role="listitem">
+                <button class="faq-question" aria-expanded="false" id="faq4-btn" aria-controls="faq4-ans">How do I list my restaurant on DineHub?</button>
+                <div class="faq-answer" id="faq4-ans" role="region" aria-labelledby="faq4-btn">Sign up as a Restaurant Partner at <a href="/register.html?role=partner" style="color:var(--color-primary-600)">register.html</a>. Our team will review your application within 2 business days.</div>
+              </div>
+              <div class="faq-item" role="listitem">
+                <button class="faq-question" aria-expanded="false" id="faq5-btn" aria-controls="faq5-ans">Is DineHub available in my city?</button>
+                <div class="faq-answer" id="faq5-ans" role="region" aria-labelledby="faq5-btn">We're currently live in 40 cities across India. Check the restaurant search page — if your city shows results, we're there!</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.page-hero{background:var(--gradient-hero);padding:var(--space-14) 0 var(--space-12);position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(249,124,10,0.15),transparent 60%)}
+.page-hero__label{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-primary-400);background:rgba(249,124,10,0.15);border:1px solid rgba(249,124,10,0.25);border-radius:var(--radius-full);padding:6px 14px;margin-bottom:var(--space-4)}
+.page-hero h1{font-family:var(--font-display);font-size:var(--text-4xl);font-weight:900;color:#fff;margin-bottom:var(--space-4)}
+.page-hero p{font-size:var(--text-lg);color:rgba(255,255,255,0.65);max-width:560px}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--space-8);align-items:start}
+.contact-form-card{background:var(--color-surface);border:1px solid var(--color-gray-100);border-radius:var(--radius-2xl);padding:var(--space-7);box-shadow:var(--shadow-md)}
+.contact-info-cards{display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-4)}
+.contact-info-card{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-4);background:var(--color-surface);border:1px solid var(--color-gray-100);border-radius:var(--radius-xl)}
+.contact-info-card__icon{font-size:24px;flex-shrink:0}
+.contact-info-card__label{font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:2px}
+.contact-info-card__value{font-weight:var(--weight-semibold);color:var(--text-primary);font-size:var(--text-sm);text-decoration:none}
+.contact-info-card__value:hover{color:var(--color-primary-600)}
+.map-placeholder{background:var(--color-gray-50);border:1px solid var(--color-gray-100);border-radius:var(--radius-xl);height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2)}
+.map-pin{font-size:36px}
+.faq-list{display:flex;flex-direction:column;border:1px solid var(--color-gray-100);border-radius:var(--radius-xl);overflow:hidden}
+.faq-item{border-bottom:1px solid var(--color-gray-100)}
+.faq-item:last-child{border-bottom:none}
+.faq-question{width:100%;text-align:left;padding:var(--space-4);font-size:var(--text-sm);font-weight:600;color:var(--text-primary);cursor:pointer;background:transparent;border:none;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-body)}
+.faq-question::after{content:'↓';transition:transform 0.25s;flex-shrink:0;color:var(--text-muted)}
+.faq-question[aria-expanded=true]::after{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s cubic-bezier(0.4,0,0.2,1),padding 0.25s;font-size:var(--text-sm);color:var(--text-secondary);padding:0 var(--space-4);line-height:var(--leading-relaxed)}
+.faq-answer.open{max-height:200px;padding:0 var(--space-4) var(--space-4)}
+.form-error{color:var(--color-error);font-size:11px;margin-top:4px;display:block;min-height:16px}
+@media(max-width:1024px){.contact-grid{grid-template-columns:1fr}}
+</style>
+
+<script>
+(function(){
+  document.getElementById('nav-hamburger').addEventListener('click',function(){this.classList.toggle('open');});
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn=>{
+    btn.addEventListener('click',function(){
+      const ans=document.getElementById(this.getAttribute('aria-controls'));
+      const isOpen=ans.classList.contains('open');
+      document.querySelectorAll('.faq-answer').forEach(a=>{a.classList.remove('open');});
+      document.querySelectorAll('.faq-question').forEach(b=>b.setAttribute('aria-expanded','false'));
+      if(!isOpen){ans.classList.add('open');this.setAttribute('aria-expanded','true');}
+    });
+  });
+
+  // Contact form submit
+  document.getElementById('contact-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    const name=document.getElementById('c-name').value.trim();
+    const email=document.getElementById('c-email').value.trim();
+    const subject=document.getElementById('c-subject').value;
+    const message=document.getElementById('c-message').value.trim();
+    let ok=true;
+    ['ce-name','ce-email','ce-subject','ce-message'].forEach(id=>document.getElementById(id).textContent='');
+    if(!name){document.getElementById('ce-name').textContent='Required.';ok=false;}
+    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('ce-email').textContent='Enter valid email.';ok=false;}
+    if(!subject){document.getElementById('ce-subject').textContent='Please select a subject.';ok=false;}
+    if(!message||message.length<10){document.getElementById('ce-message').textContent='Please enter at least 10 characters.';ok=false;}
+    if(!ok)return;
+    const btn=this.querySelector('button[type=submit]');
+    btn.innerHTML='<span class="spinner" style="border-color:rgba(255,255,255,0.3);border-top-color:#fff"></span> Sending...';
+    btn.disabled=true;
+    setTimeout(()=>{
+      document.getElementById('contact-form-state').style.display='none';
+      document.getElementById('contact-success').style.display='block';
+    },1500);
+  });
+
+  const prog=document.getElementById('scroll-progress');
+  window.addEventListener('scroll',()=>{const t=document.documentElement.scrollHeight-window.innerHeight;prog.style.width=`${(window.scrollY/t)*100}%`;},{passive:true});
+})();
+</script>
+<script src="/js/footer.js" defer></script></body>
+</html>

@@ -1,0 +1,162 @@
+/* ============================================================
+   DineHub Design Tokens
+   Brand: Warm Amber + Deep Navy + Cream
+   ============================================================ */
+
+:root {
+  /* ── Brand Colors ── */
+  --color-primary-50:  #fff8ed;
+  --color-primary-100: #ffefd4;
+  --color-primary-200: #ffd9a3;
+  --color-primary-300: #ffbc66;
+  --color-primary-400: #ff9931;
+  --color-primary-500: #f97c0a;
+  --color-primary-600: #ea6100;
+  --color-primary-700: #c24d04;
+  --color-primary-800: #9a3d0c;
+  --color-primary-900: #7c330f;
+
+  --color-accent-50:  #f0f4ff;
+  --color-accent-100: #e0eaff;
+  --color-accent-200: #c2d4ff;
+  --color-accent-300: #93b4ff;
+  --color-accent-400: #6091ff;
+  --color-accent-500: #3b6dff;
+  --color-accent-600: #1e4ef7;
+  --color-accent-700: #1640e3;
+  --color-accent-800: #1936b8;
+  --color-accent-900: #1a3291;
+
+  --color-navy-900: #0d0f1a;
+  --color-navy-800: #111426;
+  --color-navy-700: #161b35;
+  --color-navy-600: #1e2645;
+  --color-navy-500: #2a3460;
+
+  --color-surface:     #ffffff;
+  --color-surface-alt: #fafaf8;
+  --color-surface-warm:#fff9f2;
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error:   #dc2626;
+  --color-info:    #0284c7;
+
+  /* ── Neutral ── */
+  --color-gray-50:  #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  /* ── Text ── */
+  --text-primary:   #111827;
+  --text-secondary: #4b5563;
+  --text-muted:     #9ca3af;
+  --text-inverse:   #ffffff;
+  --text-on-primary:#ffffff;
+
+  /* ── Backgrounds ── */
+  --bg-page:     #ffffff;
+  --bg-alt:      #fafaf8;
+  --bg-dark:     #0d0f1a;
+  --bg-dark-alt: #111426;
+
+  /* ── Typography ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.875rem;   /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-md:   1.125rem;   /* 18px */
+  --text-lg:   1.25rem;    /* 20px */
+  --text-xl:   1.5rem;     /* 24px */
+  --text-2xl:  1.875rem;   /* 30px */
+  --text-3xl:  2.25rem;    /* 36px */
+  --text-4xl:  3rem;       /* 48px */
+  --text-5xl:  3.75rem;    /* 60px */
+  --text-6xl:  4.5rem;     /* 72px */
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+  --weight-bold:    700;
+  --weight-extrabold:800;
+
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed:1.7;
+
+  /* ── Spacing ── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ── Border Radius ── */
+  --radius-sm:   0.375rem;
+  --radius-md:   0.625rem;
+  --radius-lg:   1rem;
+  --radius-xl:   1.5rem;
+  --radius-2xl:  2rem;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.07);
+  --shadow-2xl: 0 24px 64px rgba(0,0,0,0.15), 0 12px 28px rgba(0,0,0,0.08);
+  --shadow-primary: 0 8px 32px rgba(249,124,10,0.28), 0 2px 8px rgba(249,124,10,0.15);
+  --shadow-accent:  0 8px 32px rgba(59,109,255,0.25);
+  --shadow-glow:    0 0 40px rgba(249,124,10,0.2);
+
+  /* ── Transitions ── */
+  --transition-fast:   150ms cubic-bezier(0.4,0,0.2,1);
+  --transition-normal: 250ms cubic-bezier(0.4,0,0.2,1);
+  --transition-slow:   400ms cubic-bezier(0.4,0,0.2,1);
+  --transition-spring: 350ms cubic-bezier(0.34,1.56,0.64,1);
+
+  /* ── Z-Index ── */
+  --z-below:   -1;
+  --z-base:     0;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-toast:    500;
+
+  /* ── Layout ── */
+  --container-max:    1280px;
+  --container-narrow: 960px;
+  --container-wide:   1440px;
+  --header-height:    72px;
+  --sidebar-width:    260px;
+
+  /* ── Gradients ── */
+  --gradient-primary:  linear-gradient(135deg, #f97c0a 0%, #ea6100 100%);
+  --gradient-hero:     linear-gradient(160deg, #0d0f1a 0%, #1e2645 60%, #2a3460 100%);
+  --gradient-warm:     linear-gradient(135deg, #fff9f2 0%, #fff0e0 100%);
+  --gradient-card:     linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.75) 100%);
+  --gradient-accent:   linear-gradient(135deg, #3b6dff 0%, #6091ff 100%);
+}

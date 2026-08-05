@@ -1,0 +1,546 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember &amp; Co â€” Restaurant Details â€” DineHub</title>
+  <meta name="description" content="Explore Ember & Co on DineHub. View the full menu, read reviews, and reserve a table or order delivery online." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸ½ï¸</text></svg>" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="page-wrap">
+
+<div id="scroll-progress" role="progressbar" aria-hidden="true"></div>
+
+<header class="site-header light-header" id="site-header">
+  <div class="container">
+    <nav class="nav-inner" role="navigation" aria-label="Main navigation">
+      <a href="/index.html" class="nav-logo"><div class="nav-logo__mark" aria-hidden="true">D</div><span class="nav-logo__text" style="color:var(--text-primary)">Dine<span class="accent">Hub</span></span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/restaurants.html" class="nav-link active">Restaurants</a></li>
+        <li><a href="/reservations.html" class="nav-link">Reserve</a></li>
+        <li><a href="/offers.html" class="nav-link">Offers</a></li>
+        <li><a href="/blog.html" class="nav-link">Stories</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/login.html" class="btn btn-ghost btn-sm">Sign in</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" role="navigation">
+  <ul class="mobile-nav__links" role="list">
+    <li><a href="/index.html" class="mobile-nav__link">ðŸ  Home</a></li>
+    <li><a href="/restaurants.html" class="mobile-nav__link">ðŸ½ï¸ Restaurants</a></li>
+    <li><a href="/reservations.html" class="mobile-nav__link">ðŸ“… Reserve</a></li>
+    <li><a href="/offers.html" class="mobile-nav__link">ðŸ·ï¸ Offers</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- â”€â”€ Hero Gallery â”€â”€ -->
+  <div class="restaurant-detail-hero" role="img" aria-label="Ember & Co restaurant interior">
+    <img src="/assets/images/restaurant_1.jpg" alt="Ember & Co restaurant interior" />
+    <div class="restaurant-detail-hero__overlay" aria-hidden="true"></div>
+    <div class="restaurant-detail-hero__info">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:var(--space-3)">
+          <a href="/index.html" class="breadcrumb__link" style="color:rgba(255,255,255,0.6)">Home</a>
+          <span class="breadcrumb__sep" style="color:rgba(255,255,255,0.4)">/</span>
+          <a href="/restaurants.html" class="breadcrumb__link" style="color:rgba(255,255,255,0.6)">Restaurants</a>
+          <span class="breadcrumb__sep" style="color:rgba(255,255,255,0.4)">/</span>
+          <span style="color:#fff" aria-current="page">Ember &amp; Co</span>
+        </nav>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4)">
+          <div>
+            <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-2)">
+              <span class="badge badge-new">Featured</span>
+              <span class="badge badge-success">Open Now Â· Closes 11PM</span>
+            </div>
+            <h1 style="font-size:var(--text-4xl);color:#fff;font-family:var(--font-display);font-weight:800;margin-bottom:var(--space-2)">Ember &amp; Co</h1>
+            <p style="color:rgba(255,255,255,0.75);font-size:var(--text-md)">Modern European Â· Fine Dining Â· Connaught Place, New Delhi</p>
+          </div>
+          <div style="display:flex;gap:var(--space-3)">
+            <button class="btn btn-white" id="detail-reserve-btn" aria-label="Reserve a table at Ember & Co">
+              ðŸ“… Reserve Table
+            </button>
+            <button class="btn btn-primary" id="detail-order-btn">
+              ðŸ›µ Order Online
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- â”€â”€ Info Bar â”€â”€ -->
+  <div class="info-bar" role="complementary" aria-label="Restaurant quick info">
+    <div class="container info-bar__inner">
+      <div class="info-bar__item">
+        <span class="info-bar__icon" aria-hidden="true">â­</span>
+        <div>
+          <div class="info-bar__value">4.8</div>
+          <div class="info-bar__label">Rating (1,240 reviews)</div>
+        </div>
+      </div>
+      <div class="info-bar__item">
+        <span class="info-bar__icon" aria-hidden="true">â±</span>
+        <div>
+          <div class="info-bar__value">25â€“35 min</div>
+          <div class="info-bar__label">Delivery time</div>
+        </div>
+      </div>
+      <div class="info-bar__item">
+        <span class="info-bar__icon" aria-hidden="true">ðŸ’°</span>
+        <div>
+          <div class="info-bar__value">â‚¹1,800 for two</div>
+          <div class="info-bar__label">Average spend</div>
+        </div>
+      </div>
+      <div class="info-bar__item">
+        <span class="info-bar__icon" aria-hidden="true">ðŸ“</span>
+        <div>
+          <div class="info-bar__value">2.1 km away</div>
+          <div class="info-bar__label">Connaught Place</div>
+        </div>
+      </div>
+      <div class="info-bar__item">
+        <span class="info-bar__icon" aria-hidden="true">ðŸ“ž</span>
+        <div>
+          <a href="tel:+911123456789" class="info-bar__value" style="color:var(--color-primary-600)">+91 11 2345 6789</a>
+          <div class="info-bar__label">Call restaurant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- â”€â”€ Main Content â”€â”€ -->
+  <div class="container section-sm">
+    <div class="content-sidebar-layout">
+
+      <!-- â”€â”€ Left: Menu + Reviews â”€â”€ -->
+      <div>
+        <!-- Menu Tabs -->
+        <div style="margin-bottom:var(--space-6)">
+          <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-4)" id="menu-heading">Menu</h2>
+
+          <div class="tabs" id="menu-tabs" role="tablist" aria-label="Menu categories">
+            <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-starters" id="tab-starters-btn">Starters</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="tab-mains" id="tab-mains-btn">Main Course</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="tab-desserts" id="tab-desserts-btn">Desserts</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="tab-drinks" id="tab-drinks-btn">Drinks</button>
+          </div>
+        </div>
+
+        <!-- Starters Tab -->
+        <div class="tab-content active" id="tab-starters" role="tabpanel" aria-labelledby="tab-starters-btn">
+          <div class="menu-section">
+            <div class="menu-item">
+              <img class="menu-item__image" src="/assets/images/restaurant_1.jpg" alt="Burrata Caprese" loading="lazy" />
+              <div class="menu-item__info">
+                <div style="display:flex;align-items:center;gap:var(--space-2);margin-bottom:4px">
+                  <div class="menu-item__name">Burrata Caprese</div>
+                  <span style="font-size:10px;color:var(--color-success);font-weight:700">â— VEG</span>
+                </div>
+                <p class="menu-item__desc">Creamy burrata with heirloom tomatoes, fresh basil, aged balsamic, and extra virgin olive oil from Tuscany.</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-3)">
+                  <div class="menu-item__price">â‚¹ 480</div>
+                  <button class="menu-item__add" aria-label="Add Burrata Caprese to cart">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img class="menu-item__image" src="/assets/images/restaurant_2.jpg" alt="Seared Scallops" loading="lazy" />
+              <div class="menu-item__info">
+                <div style="display:flex;align-items:center;gap:var(--space-2);margin-bottom:4px">
+                  <div class="menu-item__name">Seared Scallops</div>
+                  <span class="badge badge-primary" style="font-size:9px">Chef's Pick</span>
+                </div>
+                <p class="menu-item__desc">Pan-seared Canadian scallops with pea purÃ©e, crispy prosciutto, and brown butter foam.</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-3)">
+                  <div class="menu-item__price">â‚¹ 960</div>
+                  <button class="menu-item__add" aria-label="Add Seared Scallops to cart">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img class="menu-item__image" src="/assets/images/restaurant_3.jpg" alt="Duck Liver PÃ¢tÃ©" loading="lazy" />
+              <div class="menu-item__info">
+                <div class="menu-item__name" style="margin-bottom:4px">Duck Liver PÃ¢tÃ©</div>
+                <p class="menu-item__desc">Silky duck liver pÃ¢tÃ© with toasted brioche, cornichons, and a shallot marmalade.</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-3)">
+                  <div class="menu-item__price">â‚¹ 640</div>
+                  <button class="menu-item__add" aria-label="Add Duck Liver PÃ¢tÃ© to cart">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img class="menu-item__image" src="/assets/images/restaurant_4.jpg" alt="Truffle Arancini" loading="lazy" />
+              <div class="menu-item__info">
+                <div style="display:flex;align-items:center;gap:var(--space-2);margin-bottom:4px">
+                  <div class="menu-item__name">Truffle Arancini</div>
+                  <span style="font-size:10px;color:var(--color-success);font-weight:700">â— VEG</span>
+                </div>
+                <p class="menu-item__desc">Crispy risotto balls with black truffle, mozzarella, and a saffron aioli.</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-3)">
+                  <div class="menu-item__price">â‚¹ 580</div>
+                  <button class="menu-item__add" aria-label="Add Truffle Arancini to cart">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mains Tab -->
+        <div class="tab-content" id="tab-mains" role="tabpanel" aria-labelledby="tab-mains-btn">
+          <div class="menu-section">
+            <div class="menu-item">
+              <img class="menu-item__image" src="/assets/images/restaurant_1.jpg" alt="Pan-Seared Duck Breast" loading="lazy" />
+              <div class="menu-item__info">
+                <div class="menu-item__name" style="margin-bottom:4px">Pan-Seared Duck Breast</div>
+                <p class="menu-item__desc">Aged duck breast with cherry jus, celeriac purÃ©e, and caramelised endive.</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-3)">
+                  <div class="menu-item__price">â‚¹ 1,480</div>
+                  <button class="menu-item__add" aria-label="Add Duck Breast to cart">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <img class="menu-item__image" src="/assets/images/restaurant_2.jpg" alt="Wagyu Ribeye" loading="lazy" />
+              <div class="menu-item__info">
+                <div style="display:flex;align-items:center;gap:var(--space-2);margin-bottom:4px">
+                  <div class="menu-item__name">Wagyu Ribeye 200g</div>
+                  <span class="badge badge-warning" style="font-size:9px">Signature</span>
+                </div>
+                <p class="menu-item__desc">A5 Japanese Wagyu with truffle butter, roasted bone marrow, and seasonal vegetables.</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-3)">
+                  <div class="menu-item__price">â‚¹ 3,800</div>
+                  <button class="menu-item__add" aria-label="Add Wagyu Ribeye to cart">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desserts Tab -->
+        <div class="tab-content" id="tab-desserts" role="tabpanel" aria-labelledby="tab-desserts-btn">
+          <div class="menu-item">
+            <img class="menu-item__image" src="/assets/images/restaurant_3.jpg" alt="Dark Chocolate Fondant" loading="lazy" />
+            <div class="menu-item__info">
+              <div style="display:flex;align-items:center;gap:var(--space-2);margin-bottom:4px">
+                <div class="menu-item__name">Dark Chocolate Fondant</div>
+                <span style="font-size:10px;color:var(--color-success);font-weight:700">â— VEG</span>
+              </div>
+              <p class="menu-item__desc">Warm Valrhona chocolate fondant with Madagascan vanilla ice cream and salted caramel.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-3)">
+                <div class="menu-item__price">â‚¹ 480</div>
+                <button class="menu-item__add" aria-label="Add Chocolate Fondant to cart">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drinks Tab -->
+        <div class="tab-content" id="tab-drinks" role="tabpanel" aria-labelledby="tab-drinks-btn">
+          <div class="menu-item">
+            <img class="menu-item__image" src="/assets/images/restaurant_4.jpg" alt="Signature Cocktail" loading="lazy" />
+            <div class="menu-item__info">
+              <div class="menu-item__name" style="margin-bottom:4px">Ember Sour</div>
+              <p class="menu-item__desc">Gin, elderflower, yuzu, egg white, Angostura bitters. Our signature cocktail.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-3)">
+                <div class="menu-item__price">â‚¹ 680</div>
+                <button class="menu-item__add" aria-label="Add Ember Sour to cart">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <section style="margin-top:var(--space-12)" aria-labelledby="reviews-heading">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6)">
+            <h2 id="reviews-heading" style="font-size:var(--text-2xl)">Customer Reviews</h2>
+            <div style="display:flex;align-items:center;gap:var(--space-3)">
+              <div style="font-size:var(--text-4xl);font-weight:800;color:var(--text-primary)">4.8</div>
+              <div>
+                <div style="color:#f59e0b">â˜…â˜…â˜…â˜…â˜…</div>
+                <div style="font-size:var(--text-xs);color:var(--text-muted)">1,240 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rating Bars -->
+          <div style="margin-bottom:var(--space-8)">
+            <div class="rating-bar-row"><span>5 â˜…</span><div class="rating-bar"><div class="rating-bar__fill" style="width:72%"></div></div><span>72%</span></div>
+            <div class="rating-bar-row"><span>4 â˜…</span><div class="rating-bar"><div class="rating-bar__fill" style="width:18%"></div></div><span>18%</span></div>
+            <div class="rating-bar-row"><span>3 â˜…</span><div class="rating-bar"><div class="rating-bar__fill" style="width:6%"></div></div><span>6%</span></div>
+            <div class="rating-bar-row"><span>2 â˜…</span><div class="rating-bar"><div class="rating-bar__fill" style="width:3%"></div></div><span>3%</span></div>
+            <div class="rating-bar-row"><span>1 â˜…</span><div class="rating-bar"><div class="rating-bar__fill" style="width:1%"></div></div><span>1%</span></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+            <article class="review-card">
+              <div class="review-card__header">
+                <div class="review-card__avatar" style="background:linear-gradient(135deg,#f97c0a,#ea6100)">A</div>
+                <div><div class="review-card__name">Aanya Sharma</div><div class="review-card__meta">2 days ago Â· Dined in</div></div>
+                <div style="margin-left:auto;color:#f59e0b" aria-label="5 stars">â˜…â˜…â˜…â˜…â˜…</div>
+              </div>
+              <p class="review-card__text">"Absolutely outstanding. The wagyu was cooked to perfection and the service was impeccable. The sommelier's wine pairing suggestion was spot on. Will be back for special occasions without question."</p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-card__header">
+                <div class="review-card__avatar" style="background:linear-gradient(135deg,#3b6dff,#6091ff)">R</div>
+                <div><div class="review-card__name">Rahul Mehta</div><div class="review-card__meta">5 days ago Â· Ordered delivery</div></div>
+                <div style="margin-left:auto;color:#f59e0b" aria-label="4 stars">â˜…â˜…â˜…â˜…â˜†</div>
+              </div>
+              <p class="review-card__text">"Ordered the duck breast and truffle arancini for delivery. Packaging was excellent â€” food arrived hot and intact. Minus one star only because the delivery took 45 minutes instead of the estimated 30."</p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-card__header">
+                <div class="review-card__avatar" style="background:linear-gradient(135deg,#16a34a,#22c55e)">S</div>
+                <div><div class="review-card__name">Sneha Iyer</div><div class="review-card__meta">1 week ago Â· Dined in</div></div>
+                <div style="margin-left:auto;color:#f59e0b" aria-label="5 stars">â˜…â˜…â˜…â˜…â˜…</div>
+              </div>
+              <p class="review-card__text">"Celebrated my anniversary here. The staff knew it was special and went above and beyond â€” complimentary amuse-bouche, a handwritten card. The atmosphere is the most romantic I've experienced in Delhi."</p>
+            </article>
+          </div>
+
+          <div style="margin-top:var(--space-6)">
+            <button class="btn btn-outline btn-sm">Load More Reviews</button>
+          </div>
+
+          <!-- Write Review -->
+          <div style="margin-top:var(--space-8);padding:var(--space-6);background:var(--bg-alt);border-radius:var(--radius-xl);border:1px solid var(--color-gray-100)">
+            <h3 style="font-size:var(--text-lg);margin-bottom:var(--space-4)">Share Your Experience</h3>
+            <div style="display:flex;gap:var(--space-2);margin-bottom:var(--space-4)">
+              <button class="filter-option" aria-label="Rate 1 star">â˜…</button>
+              <button class="filter-option" aria-label="Rate 2 stars">â˜…â˜…</button>
+              <button class="filter-option" aria-label="Rate 3 stars">â˜…â˜…â˜…</button>
+              <button class="filter-option" aria-label="Rate 4 stars">â˜…â˜…â˜…â˜…</button>
+              <button class="filter-option" aria-label="Rate 5 stars">â˜…â˜…â˜…â˜…â˜…</button>
+            </div>
+            <textarea class="form-textarea" placeholder="Tell others what you thought about this restaurant..." aria-label="Write your review" rows="4"></textarea>
+            <button class="btn btn-primary" style="margin-top:var(--space-4)">Submit Review</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- â”€â”€ Right: Order Card + Reservation â”€â”€ -->
+      <aside>
+        <!-- Cart Summary -->
+        <div class="order-card" role="complementary" aria-label="Your order">
+          <div class="order-card__header">
+            <h3>Your Order</h3>
+            <span class="badge badge-success">ðŸ›µ Delivery available</span>
+          </div>
+          <div id="cart-items" class="order-card__items">
+            <div class="order-card__empty" id="cart-empty-state">
+              <div style="font-size:36px;margin-bottom:var(--space-3)">ðŸ›’</div>
+              <p style="color:var(--text-muted);font-size:var(--text-sm)">Your cart is empty.<br/>Add items from the menu.</p>
+            </div>
+          </div>
+          <div id="cart-summary" style="display:none">
+            <div class="order-card__subtotal">
+              <span>Subtotal</span><span id="cart-subtotal">â‚¹0</span>
+            </div>
+            <div class="order-card__subtotal" style="color:var(--text-muted)">
+              <span>Delivery fee</span><span>â‚¹49</span>
+            </div>
+            <div class="order-card__subtotal" style="color:var(--text-muted)">
+              <span>Platform fee</span><span>â‚¹9</span>
+            </div>
+            <div class="order-card__total">
+              <span>Total</span><span id="cart-total">â‚¹58</span>
+            </div>
+          </div>
+          <button class="btn btn-primary w-full" id="place-order-btn" style="margin-top:var(--space-4)">
+            Proceed to Checkout
+          </button>
+          <div class="offer-apply" style="margin-top:var(--space-4)">
+            <input type="text" class="form-input" placeholder="Enter promo code" id="promo-input" aria-label="Enter promo code" />
+            <button class="btn btn-outline btn-sm" style="margin-top:var(--space-2);width:100%" id="apply-promo-btn">Apply Code</button>
+          </div>
+        </div>
+
+        <!-- Reserve Table -->
+        <div class="reserve-card" role="form" aria-label="Table reservation" style="margin-top:var(--space-4)">
+          <h3 style="margin-bottom:var(--space-5)">ðŸ“… Reserve a Table</h3>
+          <form id="quick-reserve-form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);margin-bottom:var(--space-3)">
+              <div class="form-group">
+                <label class="form-label" for="reserve-date">Date <span class="required">*</span></label>
+                <input type="date" class="form-input" id="reserve-date" required aria-label="Reservation date" min="2026-08-05" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reserve-time">Time <span class="required">*</span></label>
+                <select class="form-select" id="reserve-time" required aria-label="Reservation time">
+                  <option value="">Select</option>
+                  <option>12:00 PM</option>
+                  <option>12:30 PM</option>
+                  <option>1:00 PM</option>
+                  <option>7:00 PM</option>
+                  <option>7:30 PM</option>
+                  <option>8:00 PM</option>
+                  <option>8:30 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:var(--space-4)">
+              <label class="form-label" for="reserve-guests">Guests <span class="required">*</span></label>
+              <select class="form-select" id="reserve-guests" required aria-label="Number of guests">
+                <option>1 guest</option>
+                <option selected>2 guests</option>
+                <option>3 guests</option>
+                <option>4 guests</option>
+                <option>5 guests</option>
+                <option>6+ guests</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-accent w-full">Confirm Reservation</button>
+          </form>
+        </div>
+
+        <!-- Info Card -->
+        <div style="background:var(--bg-alt);border:1px solid var(--color-gray-100);border-radius:var(--radius-xl);padding:var(--space-5);margin-top:var(--space-4)">
+          <h4 style="font-size:var(--text-base);margin-bottom:var(--space-4)">Restaurant Info</h4>
+          <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+            <div style="display:flex;gap:var(--space-3);font-size:var(--text-sm)">
+              <span>ðŸ“</span>
+              <div>
+                <div style="font-weight:600">Address</div>
+                <div style="color:var(--text-muted)">12, Connaught Place, New Delhi â€” 110001</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--space-3);font-size:var(--text-sm)">
+              <span>ðŸ•</span>
+              <div>
+                <div style="font-weight:600">Hours</div>
+                <div style="color:var(--text-muted)">Monâ€“Sun: 12PM â€“ 11PM</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--space-3);font-size:var(--text-sm)">
+              <span>ðŸš—</span>
+              <div>
+                <div style="font-weight:600">Parking</div>
+                <div style="color:var(--text-muted)">Valet available Â· Basement parking</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+</main>
+
+<style>
+.info-bar { background:var(--color-surface); border-bottom:1px solid var(--color-gray-100); box-shadow:var(--shadow-sm); }
+.info-bar__inner { display:flex; align-items:center; justify-content:space-between; padding-block:var(--space-4); flex-wrap:wrap; gap:var(--space-4); }
+.info-bar__item { display:flex; align-items:center; gap:var(--space-3); }
+.info-bar__icon { font-size:24px; }
+.info-bar__value { font-weight:var(--weight-semibold); color:var(--text-primary); }
+.info-bar__label { font-size:var(--text-xs); color:var(--text-muted); }
+.menu-section { display:flex; flex-direction:column; }
+.order-card { background:var(--color-surface); border:1.5px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-5); position:sticky; top:calc(var(--header-height) + var(--space-4)); }
+.order-card__header { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-4); }
+.order-card__header h3 { font-size:var(--text-lg); font-weight:var(--weight-bold); }
+.order-card__items { min-height:120px; }
+.order-card__empty { text-align:center; padding:var(--space-6) 0; }
+.order-card__subtotal { display:flex; justify-content:space-between; padding-block:var(--space-2); font-size:var(--text-sm); }
+.order-card__total { display:flex; justify-content:space-between; padding-block:var(--space-3); font-size:var(--text-md); font-weight:var(--weight-bold); border-top:1px solid var(--color-gray-100); color:var(--text-primary); }
+.reserve-card { background:var(--color-surface); border:1.5px solid var(--color-gray-200); border-radius:var(--radius-xl); padding:var(--space-5); }
+.rating-bar-row { display:flex; align-items:center; gap:var(--space-3); margin-bottom:var(--space-2); font-size:var(--text-sm); color:var(--text-muted); }
+.rating-bar { flex:1; height:8px; background:var(--color-gray-100); border-radius:var(--radius-full); overflow:hidden; }
+.rating-bar__fill { height:100%; background:var(--gradient-primary); border-radius:var(--radius-full); }
+.filter-option { padding:6px 14px; border:1.5px solid var(--color-gray-200); border-radius:var(--radius-full); font-size:var(--text-sm); color:var(--text-secondary); cursor:pointer; background:transparent; transition:all var(--transition-fast); }
+.filter-option:hover,.filter-option.active { background:var(--color-primary-500); border-color:var(--color-primary-500); color:#fff; }
+</style>
+
+<script>
+(function(){
+  const hamburger=document.getElementById('nav-hamburger');
+  const mobileNav=document.getElementById('mobile-nav');
+  hamburger.addEventListener('click',()=>{
+    const open=hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open',open);
+    document.body.style.overflow=open?'hidden':'';
+  });
+
+  // Tabs
+  document.querySelectorAll('#menu-tabs .tab').forEach(tab=>{
+    tab.addEventListener('click',function(){
+      document.querySelectorAll('#menu-tabs .tab').forEach(t=>{ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));
+      this.classList.add('active'); this.setAttribute('aria-selected','true');
+      const target=this.getAttribute('aria-controls');
+      document.getElementById(target)?.classList.add('active');
+    });
+  });
+
+  // Add to cart
+  let cartItems=JSON.parse(localStorage.getItem('dh_cart')||'[]'), cartTotal=cartItems.reduce((total,item)=>total+(item.price*item.qty),0);
+  document.querySelectorAll('.menu-item__add').forEach(btn=>{
+    btn.addEventListener('click',function(){
+      const item=this.closest('.menu-item');
+      const name=item.querySelector('.menu-item__name').textContent;
+      const priceText=item.querySelector('.menu-item__price').textContent.replace('â‚¹','').replace(',','').trim();
+      const price=parseInt(priceText);
+      const existing=cartItems.find(entry=>entry.name===name);
+      if(existing){existing.qty+=1;}else{cartItems.push({id:name,name,price,qty:1});}
+      cartTotal+=price;
+      localStorage.setItem('dh_cart',JSON.stringify(cartItems));
+      document.dispatchEvent(new CustomEvent('dinehub:cart-updated',{detail:cartItems}));
+      document.getElementById('cart-empty-state').style.display='none';
+      document.getElementById('cart-summary').style.display='block';
+      document.getElementById('cart-subtotal').textContent='â‚¹'+cartTotal.toLocaleString('en-IN');
+      document.getElementById('cart-total').textContent='â‚¹'+(cartTotal+58).toLocaleString('en-IN');
+      this.textContent='âœ“';
+      setTimeout(()=>this.textContent='+',1000);
+    });
+  });
+
+  // Reservation
+  document.getElementById('quick-reserve-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    const btn=this.querySelector('button[type=submit]');
+    btn.innerHTML='<span class="spinner"></span> Booking...';
+    setTimeout(()=>{
+      btn.textContent='âœ“ Reservation Confirmed!';
+      btn.className='btn btn-outline w-full';
+    },1500);
+  });
+
+  // Promo
+  document.getElementById('apply-promo-btn').addEventListener('click',()=>{
+    const code=document.getElementById('promo-input').value.trim().toUpperCase();
+    const btn=document.getElementById('apply-promo-btn');
+    if(code==='DINEHUB10'){
+      btn.textContent='âœ“ 10% off applied';
+      btn.className='btn btn-outline btn-sm w-full';
+      btn.style.color='var(--color-success)';
+    } else if(code){
+      btn.textContent='âœ— Invalid code';
+      btn.style.color='var(--color-error)';
+      setTimeout(()=>{ btn.textContent='Apply Code'; btn.style.color=''; },2000);
+    }
+  });
+})();
+</script>
+<script src="/js/footer.js" defer></script></body>
+</html>
+
+
+

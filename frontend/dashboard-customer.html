@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — DineHub</title>
+  <meta name="description" content="Manage your DineHub account, view order history, favourites, and reservations." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="page-wrap">
+
+<header class="site-header light-header" id="site-header" style="position:sticky">
+  <div class="container">
+    <nav class="nav-inner" role="navigation" aria-label="Main navigation">
+      <a href="/index.html" class="nav-logo"><div class="nav-logo__mark" aria-hidden="true">D</div><span class="nav-logo__text" style="color:var(--text-primary)">Dine<span class="accent">Hub</span></span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/restaurants.html" class="nav-link">Restaurants</a></li>
+        <li><a href="/offers.html" class="nav-link">Offers</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div style="display:flex;align-items:center;gap:var(--space-3)">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:var(--text-sm)">A</div>
+          <span style="font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-primary)">Aanya Sharma</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="logout-btn">Sign Out</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="dashboard-layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar" role="navigation" aria-label="Dashboard navigation">
+      <div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-3);margin-bottom:var(--space-4);background:rgba(255,255,255,0.05);border-radius:var(--radius-lg)">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:var(--text-md);flex-shrink:0">A</div>
+        <div>
+          <div style="color:#fff;font-weight:var(--weight-semibold);font-size:var(--text-sm)">Aanya Sharma</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:var(--text-xs)">DineHub Gold Member</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Main</div>
+      <nav class="sidebar-nav" role="list">
+        <a href="#overview" class="sidebar-nav-item active" role="listitem" id="nav-overview">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </a>
+        <a href="#orders" class="sidebar-nav-item" role="listitem" id="nav-orders">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          My Orders
+          <span class="badge badge-primary" style="margin-left:auto;font-size:10px">3</span>
+        </a>
+        <a href="#reservations" class="sidebar-nav-item" role="listitem" id="nav-reservations">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Reservations
+        </a>
+        <a href="#favourites" class="sidebar-nav-item" role="listitem" id="nav-favourites">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          Favourites
+        </a>
+        <a href="#addresses" class="sidebar-nav-item" role="listitem">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Saved Addresses
+        </a>
+      </nav>
+
+      <div class="sidebar-section-label">Account</div>
+      <nav class="sidebar-nav" role="list">
+        <a href="#profile" class="sidebar-nav-item" role="listitem">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile Settings
+        </a>
+        <a href="#notifications" class="sidebar-nav-item" role="listitem">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Notifications
+        </a>
+        <button class="sidebar-nav-item" style="color:rgba(220,38,38,0.7);width:100%;text-align:left" id="sidebar-logout">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ── Dashboard Content ── -->
+    <div class="dashboard-content" id="dashboard-main">
+
+      <!-- Overview Section -->
+      <section id="overview" aria-labelledby="overview-heading">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6)">
+          <div>
+            <h1 id="overview-heading" style="font-family:var(--font-display);font-size:var(--text-2xl)">Good evening, Aanya 👋</h1>
+            <p style="color:var(--text-muted);font-size:var(--text-sm)">Tuesday, 5 August 2026</p>
+          </div>
+          <a href="/restaurants.html" class="btn btn-primary btn-sm">Order Food</a>
+        </div>
+
+        <!-- Stat Widgets -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);margin-bottom:var(--space-8)">
+          <div class="stat-widget">
+            <div class="stat-widget__icon" style="background:rgba(249,124,10,0.1)" aria-hidden="true">🛵</div>
+            <div class="stat-widget__value">48</div>
+            <div class="stat-widget__label">Total Orders</div>
+            <div class="stat-widget__trend trend-up">↑ +3 this month</div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget__icon" style="background:rgba(59,109,255,0.1)" aria-hidden="true">📅</div>
+            <div class="stat-widget__value">12</div>
+            <div class="stat-widget__label">Reservations</div>
+            <div class="stat-widget__trend trend-up">↑ +1 upcoming</div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget__icon" style="background:rgba(220,38,38,0.1)" aria-hidden="true">❤️</div>
+            <div class="stat-widget__value">24</div>
+            <div class="stat-widget__label">Favourites</div>
+            <div class="stat-widget__trend" style="color:var(--text-muted)">Across 8 cuisines</div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget__icon" style="background:rgba(22,163,74,0.1)" aria-hidden="true">💰</div>
+            <div class="stat-widget__value">₹890</div>
+            <div class="stat-widget__label">Saved via Offers</div>
+            <div class="stat-widget__trend trend-up">↑ This year</div>
+          </div>
+        </div>
+
+        <!-- Active Order Tracking -->
+        <div class="tracking-card" role="region" aria-labelledby="tracking-heading" style="margin-bottom:var(--space-8)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6)">
+            <h2 id="tracking-heading" style="font-size:var(--text-xl)">🔴 Live Order</h2>
+            <span class="badge badge-success">Order #DH-48291</span>
+          </div>
+          <div style="margin-bottom:var(--space-4)">
+            <div style="font-weight:var(--weight-semibold);margin-bottom:var(--space-1)">Umami House</div>
+            <div style="font-size:var(--text-sm);color:var(--text-muted)">Spicy Tonkotsu Ramen × 1, Gyoza × 6, Matcha Latte × 2</div>
+          </div>
+
+          <div class="order-steps" role="list" aria-label="Order progress">
+            <div class="order-step completed" role="listitem">
+              <div class="order-step__icon" aria-label="Order confirmed">✓</div>
+              <div class="order-step__label">Confirmed</div>
+            </div>
+            <div class="order-step completed" role="listitem">
+              <div class="order-step__icon" aria-label="Restaurant preparing">🍳</div>
+              <div class="order-step__label">Preparing</div>
+            </div>
+            <div class="order-step active" role="listitem">
+              <div class="order-step__icon" aria-label="Out for delivery">🛵</div>
+              <div class="order-step__label">On the way</div>
+            </div>
+            <div class="order-step" role="listitem">
+              <div class="order-step__icon" aria-label="Delivered">🏠</div>
+              <div class="order-step__label">Delivered</div>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-5);padding:var(--space-4);background:rgba(249,124,10,0.06);border-radius:var(--radius-lg);border:1px solid rgba(249,124,10,0.15);display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:2px">Estimated arrival</div>
+              <div style="font-weight:var(--weight-bold);color:var(--color-primary-600);font-size:var(--text-md)">~12 minutes</div>
+            </div>
+            <div style="font-size:var(--text-xs);color:var(--text-muted)">Delivery by Rajesh K.</div>
+            <a href="tel:+919876543210" class="btn btn-outline btn-sm">📞 Call Rider</a>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4)">
+            <h2 style="font-size:var(--text-xl)">Recent Orders</h2>
+            <button class="btn btn-ghost btn-sm">View All</button>
+          </div>
+          <div style="background:var(--color-surface);border:1px solid var(--color-gray-100);border-radius:var(--radius-xl);overflow:hidden">
+            <table class="data-table" aria-label="Recent orders">
+              <thead><tr>
+                <th>Restaurant</th>
+                <th>Items</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th></th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Umami House</strong></td>
+                  <td style="color:var(--text-muted)">Ramen, Gyoza, Matcha</td>
+                  <td>Today, 5:30 PM</td>
+                  <td style="font-weight:600">₹940</td>
+                  <td><span class="badge badge-primary">On the way</span></td>
+                  <td><button class="btn btn-ghost btn-sm">Track</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Ember &amp; Co</strong></td>
+                  <td style="color:var(--text-muted)">Burrata, Wagyu, Fondant</td>
+                  <td>Aug 2, 8:00 PM</td>
+                  <td style="font-weight:600">₹4,760</td>
+                  <td><span class="badge badge-success">Delivered</span></td>
+                  <td><button class="btn btn-ghost btn-sm">Reorder</button></td>
+                </tr>
+                <tr>
+                  <td><strong>The Burger Co</strong></td>
+                  <td style="color:var(--text-muted)">Classic Burger × 2, Fries</td>
+                  <td>Jul 31, 1:15 PM</td>
+                  <td style="font-weight:600">₹680</td>
+                  <td><span class="badge badge-success">Delivered</span></td>
+                  <td><button class="btn btn-ghost btn-sm">Reorder</button></td>
+                </tr>
+                <tr>
+                  <td><strong>La Dolce Vita</strong></td>
+                  <td style="color:var(--text-muted)">Pasta, Tiramisu, Wine</td>
+                  <td>Jul 28, 7:45 PM</td>
+                  <td style="font-weight:600">₹2,140</td>
+                  <td><span class="badge badge-success">Delivered</span></td>
+                  <td><button class="btn btn-ghost btn-sm">Reorder</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Upcoming Reservation -->
+        <div style="margin-top:var(--space-8)">
+          <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-4)">Upcoming Reservation</h2>
+          <div style="background:var(--color-surface);border:1.5px solid var(--color-primary-200);border-radius:var(--radius-xl);padding:var(--space-5);display:flex;align-items:center;gap:var(--space-5)">
+            <div style="width:64px;height:64px;background:var(--color-primary-50);border-radius:var(--radius-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0">
+              <div style="font-size:var(--text-xl);font-weight:800;color:var(--color-primary-600);line-height:1">10</div>
+              <div style="font-size:var(--text-xs);color:var(--color-primary-500);font-weight:600">AUG</div>
+            </div>
+            <div style="flex:1">
+              <div style="font-weight:var(--weight-semibold);font-size:var(--text-md)">Ember &amp; Co</div>
+              <div style="color:var(--text-muted);font-size:var(--text-sm)">Sunday, 10 August 2026 · 7:30 PM · 2 guests</div>
+            </div>
+            <div style="display:flex;gap:var(--space-2)">
+              <button class="btn btn-outline btn-sm">Modify</button>
+              <button class="btn btn-ghost btn-sm" style="color:var(--color-error)">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<style>
+.tracking-card { background:var(--color-surface); border:1.5px solid var(--color-gray-100); border-radius:var(--radius-xl); padding:var(--space-6); box-shadow:var(--shadow-sm); }
+@media (max-width:1024px) { .stat-widget .stat-widget__value { font-size:var(--text-2xl); } }
+@media (max-width:768px) { [style*="grid-template-columns:repeat(4,1fr)"] { grid-template-columns:repeat(2,1fr) !important; } }
+</style>
+
+<script>
+(function(){
+  // Logout
+  ['logout-btn','sidebar-logout'].forEach(id=>{
+    document.getElementById(id)?.addEventListener('click',()=>{
+      localStorage.removeItem('dh_token');localStorage.removeItem('dh_user');
+      window.location.href='/login.html';
+    });
+  });
+
+  // Sidebar navigation
+  document.querySelectorAll('.sidebar-nav-item[href]').forEach(item=>{
+    item.addEventListener('click',function(e){
+      e.preventDefault();
+      document.querySelectorAll('.sidebar-nav-item').forEach(i=>i.classList.remove('active'));
+      this.classList.add('active');
+      const target=document.querySelector(this.getAttribute('href'));
+      target?.scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+</script>
+<script src="/js/footer.js" defer></script></body>
+</html>
